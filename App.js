@@ -5,19 +5,24 @@ const port = 3000;
 app.use(express.urlencoded({ extended: true }));
 const Mydata = require("./model/schema");
 app.set("view engine", "ejs");
+app.use(express.static('public'))
 
 app.get("/", (req, res) => {
-  Mydata.find()
-    .then((data) => {
-      res.render("home", { Mytitle: "Home Page", arr: data });
-    })
-    .catch((err) => {
-      console.log(err);
-    });
-
- ;
-    
+  res.render("home", {  });   
 });
+
+app.get("/user/add.html", (req, res) => {
+  res.render("user/add", {});   
+});
+
+app.get("/user/view.html", (req, res) => {
+  res.render("user/view", {});   
+});
+
+app.get("/user/edit.html", (req, res) => {
+  res.render("user/edit", {});   
+});
+
 
 app.get("/index.html", (req, res) => {
   res.send("all Is Good", { root: __dirname });
