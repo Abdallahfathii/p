@@ -1,11 +1,17 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
-const articleSchema = new Schema({
-  userNamee:String
+const customerSchema = new Schema({
+  firstname: String,
+  lastname: String,
+  email: String,
+  phone: String,
+  Age: String,
+  country: String,
+  gender: String,
 });
 
-const Mydata = mongoose.model("Mydataa", articleSchema);
+const Customer = mongoose.model("customer", customerSchema);
 
 // export the model
-module.exports = Mydata;
+module.exports = Customer;

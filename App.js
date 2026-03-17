@@ -5,28 +5,39 @@ const port = 3000;
 app.use(express.urlencoded({ extended: true }));
 const Mydata = require("./model/schema");
 app.set("view engine", "ejs");
-app.use(express.static('public'))
+app.use(express.static("public"));
 
+// GET request
 app.get("/", (req, res) => {
-  res.render("home", {  });   
+  res.render("home", {});
 });
 
 app.get("/user/add.html", (req, res) => {
-  res.render("user/add", {});   
+  res.render("user/add", {});
 });
 
 app.get("/user/view.html", (req, res) => {
-  res.render("user/view", {});   
+  res.render("user/view", {});
 });
 
 app.get("/user/edit.html", (req, res) => {
-  res.render("user/edit", {});   
+  res.render("user/edit", {});
 });
 
-
-app.get("/index.html", (req, res) => {
-  res.send("all Is Good", { root: __dirname });
+// Post request
+app.post("/user/add.html", (req, res) => {
+  console.log(req.body);
+  const User = new Mydata(req.body);
+  User.save()
+    .then(() => {
+      res.redirect("/user/add.html");
+      console.log("Data saved successfully");
+    })
+    .catch((err) => {
+      console.log(err);
+    });
 });
+
 mongoose
   .connect(
     "mongodb+srv://iifathii17_db_user:9oLHROXZY2vfbHIb@cluster0.p1lzwhs.mongodb.net/all-data?appName=Cluster0",
