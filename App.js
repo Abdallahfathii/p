@@ -9,12 +9,30 @@ app.use(express.static("public"));
 
 // GET request
 app.get("/", (req, res) => {
-  res.render("home", {});
-});
+
+  Mydata.find()
+    .then((data) => {res.render("home", {arr: data}); })
+   .catch((err) => {
+    console.log(err);;
+  })
+   
+  });
+
+
+
+
 
 app.get("/user/add.html", (req, res) => {
-  res.render("user/add", {});
+  res.render("user/add");
 });
+
+app.get("/user/:id", (req, res) => {
+    Mydata.findById(req.params.id)
+    .then((data) => { res.render("user/view", { obj: data }); })
+    .catch((err) => {
+      console.log(err);
+  })
+  });
 
 app.get("/user/view.html", (req, res) => {
   res.render("user/view", {});
@@ -26,17 +44,17 @@ app.get("/user/edit.html", (req, res) => {
 
 // Post request
 app.post("/user/add.html", (req, res) => {
-  console.log(req.body);
-  const User = new Mydata(req.body);
-  User.save()
+  const user = new Mydata(req.body);
+  user
+    .save()
     .then(() => {
-      res.redirect("/user/add.html");
-      console.log("Data saved successfully");
+      res.redirect("/");
     })
     .catch((err) => {
       console.log(err);
     });
 });
+
 
 mongoose
   .connect(
