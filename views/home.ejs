@@ -36,7 +36,14 @@
         
         <%- include('./Components/nav.ejs') %>
 
-        <table
+       
+       <% if (arr.length ===0) { %>
+        <h1 style="text-align: center; margin-top: 4rem;">No data available</h1>
+       <% } %>
+       
+       
+       <% if (arr.length>0) { %>
+          <table
           style="width: 99%"
           class="text-center mx-auto table mt-5 table-striped table-bordered"
         >
@@ -60,14 +67,14 @@
               <td><%= element.gender %></td>
               <td><%= element.country %></td>
               <td><%= element.Age %></td>
-              <td>1 days ago</td>
+              <td><%= moment(element.updatedAt).format("DD-MM-YYYY---HH:mm:ss") %></td>
               <td>
                 <a
                   data-bs-toggle="tooltip"
                   data-bs-title="View details"
                   data-bs-placement="top"
                   class="btn btn-primary btn-sm"
-                  href="./user/<%= element._id %>"
+                  href="/view/<%= element._id %>"
                   ><i class="bi bi-eye"></i
                 ></a>
 
@@ -76,18 +83,24 @@
                   data-bs-title="Edit user"
                   data-bs-placement="top"
                   class="btn btn-primary btn-sm"
-                  href="./user/edit.html"
+                  href="/edit/<%= element._id %>"
                 >
                   <i class="bi bi-pencil"></i>
                 </a>
-                <button
-                  data-bs-toggle="tooltip"
-                  data-bs-title="Delete user"
-                  data-bs-placement="top"
-                  class="btn btn-danger btn-sm"
+             <form
+                style="display: inline;"
+                  action="/edit/<%= element._id %>?_method=DELETE"
+                  method="post"
                 >
-                  <i class="bi bi-trash"></i>
-                </button>
+                  <button
+                    data-bs-toggle="tooltip"
+                    data-bs-title="Delete user"
+                    data-bs-placement="top"
+                    class="btn btn-danger btn-sm"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </form>
               </td>
             </tr>
            <% }) %>
@@ -99,6 +112,8 @@
       
           </tbody>
         </table>
+       <% } %>
+        
       </section>
     </main>
     <script src="./js/bootstrap.bundle.min.js"></script>
